@@ -1,0 +1,27 @@
+{
+    "name": "Typist - تایپیست",
+    "description": "آموزش و تمرین تایپ ده‌انگشتی فارسی؛ تمرین‌های شخصی‌سازی‌شده بر اساس خطاهای شما، با آمار سرعت و دقت و نقشهٔ انگشتان",
+    "version": "4.0.0",
+    "author": "Mostafa Shahverdy",
+    "manifest_version": 3,
+    "background": {
+        "service_worker": "background.js"
+    },
+    "action": {
+        "default_icon": {
+            "16":  "assets/icons/icon16.png",
+            "48":  "assets/icons/icon48.png",
+            "64":  "assets/icons/icon64.png",
+            "128": "assets/icons/icon128.png",
+            "256": "assets/icons/icon256.png"
+        },
+        "default_title": "Typist - تایپیست"
+    },
+    "icons": {
+        "16":  "assets/icons/icon16.png",
+        "48":  "assets/icons/icon48.png",
+        "64":  "assets/icons/icon64.png",
+        "128": "assets/icons/icon128.png",
+        "256": "assets/icons/icon256.png"
+    }
+}

@@ -1,0 +1,138 @@
+/* Practice page. Two reading lights: soft (default, aged paper) and bright. */
+body.practice { --page: #d9ceb2; --ink: #1f1a14; --done: #8f8470; background: var(--page); color: var(--ink); }
+body.practice.bright { --page: #f3ecda; --done: #b3a88f; }
+.practice #main { max-width: 900px; height: auto; padding: 0 8px; }
+.practice #text { max-width: none; text-indent: 0; min-height: 0; color: var(--ink); }
+
+#session { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 0; }
+.practice #lesson_name { font: 700 22px/1.6 var(--titr) !important; }
+#session_tools { display: flex; gap: 22px; align-items: baseline; }
+#report_link, #light_toggle { font: 700 15px/1.6 var(--titr); background: none; border: 0; padding: 0; color: var(--mute); cursor: pointer; text-decoration: none; }
+#report_link::before { content: "☞ "; font: 400 1em serif; color: var(--red); }
+#report_link:hover, #light_toggle:hover, #report_link:focus-visible { color: var(--red); outline: 0; }
+
+/* Stats: a typeset table. Heavy rules above and below, a thin one under the
+   headings, no vertical rules, figures in tabular style. */
+#stats { width: 100%; table-layout: fixed; border-collapse: collapse; margin: 0 0 2px; font-variant-numeric: tabular-nums; }
+#stats th, #stats td { padding: 0 8px; text-align: center; border: 0; }
+#stats tr.rule td { padding: 0; overflow: hidden; max-width: 0; white-space: nowrap; font: 14px/1 serif; color: var(--ink); }
+#stats tr.heavy td::before { content: "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"; }
+#stats tr.thin td::before { content: "────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────"; }
+#stats th { font: 700 12px/1.9 var(--titr); color: var(--red); }
+#stats tbody td { font: 700 21px/1.45 textFont; color: var(--ink); }
+#stats #result { color: var(--red); }
+#stats #mistakes { font-size: 15px; }
+
+/* The text: set straight onto the paper. */
+#sheet { padding: 12px 6px 10px; min-height: 150px; line-height: 2.1; text-align: justify; }
+#sheet span { font-size: 29px; font-weight: 700; }
+.practice #typed { color: var(--done); }
+.practice #to_type .blnk { background: rgba(138, 31, 23, 0.16); }
+.practice #text #hint { font-size: 13px; color: var(--mute); margin: 6px 0; }
+.practice #res_div { position: static; margin-top: 8px; }
+
+/* The on-screen keyboard fills the page column (no fixed width cap). */
+.practice:not(.bright) #keyboard_practice { filter: brightness(0.75); }
+
+/* --------------- keyboard layout --------------------- */
+#keyboard_practice {
+    margin: auto;
+    padding: 0.5rem;
+    background-color: #ddd;
+    border-radius: 2rem;
+    /* border: 1px solid #000000; */
+    max-width: 100rem;
+}
+
+.Keyboard-layout * {
+    direction: ltr;
+}
+
+div.KeyboardWrap {
+    contain: content;
+    height: 0;
+    overflow: hidden;
+    padding-bottom: 37.25782414%;
+    position: relative;
+    width: auto;
+}
+
+div.KeyboardWrap--full {
+    padding-bottom: 25%;
+}
+
+.Keyboard-frame {
+    fill: #BEBFC1;
+}
+
+.KeyboardKey-button {
+    fill: #F4F5F9;
+}
+
+.KeyboardKey-text {
+    font-size: 1rem;
+}
+
+.KeyboardKey-symbol, .KeyboardKey-text {
+    fill: #444;
+    cursor: default;
+    font-family: textFont;
+    user-select: none;
+}
+
+.KeyboardKey-symbol {
+    font-size: 1.1rem;
+}
+
+.KeyboardKey-symbol--primary {
+    font-size: 13px;
+}
+
+.KeyboardKey-symbol--secondary {
+    font-size: 11px;
+}
+
+.KeyboardKey-symbol--dead {
+    fill: #c00;
+}
+
+.KeyboardKey--simple .KeyboardKey-button {
+    fill: #efefee;
+}
+
+.KeyboardKey--special .KeyboardKey-button {
+    fill: #e3e3e1;
+}
+
+.KeyboardKey--special .KeyboardKey-symbol,
+.KeyboardKey--special .KeyboardKey-text {
+    fill: #22211f;
+}
+
+.KeyboardKey--depressed .KeyboardKey-button {
+    fill: #42403e;
+}
+
+.KeyboardKey--depressed .KeyboardKey-symbol,
+.KeyboardKey--depressed .KeyboardKey-text {
+    fill: #fefff9;
+}
+
+.KeyPointer {
+    fill: #44c975;
+    animation: KeyPointer-animation .2s ease 1s 1 both;
+    opacity: .5;
+}
+
+@keyframes KeyPointer-animation {
+    0% {
+        opacity: 0;
+        transform: scale(2);
+    }
+    to {
+        opacity: .5;
+        transform: scale(1);
+    }
+}
+
+/* --------------- keyboard layout --------------------- */

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="fa" style="height:100%">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>تایپیست - آمار</title>
+    <link rel="icon" type="image/x-icon" href="../assets/icons/favicon.ico">
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/pages.css">
+</head>
+
+<body class="page">
+
+    <div id="main">
+        <div id="content">
+
+            <div id="text">
+                <nav>
+                    <ul>
+                        <li><a id="home_link" href="practice.html?ai"><span class="suit" aria-hidden="true">♠</span>تایپیست</a></li>
+                        <li><a href="lessons.html"><span class="suit red" aria-hidden="true">♥</span>تمرین‌ها</a></li>
+                        <li><a href="learn.html"><span class="suit red" aria-hidden="true">♦</span>آموزش</a></li>
+                        <li><a href="about.html"><span class="suit" aria-hidden="true">♣</span>درباره</a></li>
+                        <li class="nav_tools"><a href="settings.html" title="تنظیمات" aria-label="تنظیمات">⚙&#xFE0E;</a></li>
+                    </ul>
+                </nav>
+
+                <div id="dashboard">
+                    <h1>آمار</h1>
+
+                    <div class="cards" id="summary_cards"></div>
+
+                    <div class="panel">
+                        <h2>روند سرعت تایپ</h2>
+                        <div id="trend_wrap">
+                            <svg id="trend_svg" viewBox="0 0 600 160"></svg>
+                        </div>
+                    </div>
+
+                    <div class="panel">
+                        <h2>تمرین‌ها</h2>
+                        <div id="lessons_table_wrap">
+                            <table id="lessons_table">
+                                <thead>
+                                    <tr class="rule heavy" aria-hidden="true"><td colspan="6"></td></tr>
+                                    <tr>
+                                        <th>نام تمرین</th>
+                                        <th>بهترین سرعت</th>
+                                        <th>میانگین سرعت</th>
+                                        <th>تعداد دفعات</th>
+                                        <th>دقت آخرین</th>
+                                        <th></th>
+                                    </tr>
+                                    <tr class="rule thin" aria-hidden="true"><td colspan="6"></td></tr>
+                                </thead>
+                                <tbody id="lessons_tbody"></tbody>
+                                <tfoot><tr class="rule heavy" aria-hidden="true"><td colspan="6"></td></tr></tfoot>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="panel">
+                        <h2>سخت‌ترین نویسه‌ها</h2>
+                        <div id="char_bars"></div>
+                    </div>
+
+                    <div class="panel">
+                        <h2>اشتباه‌های هر انگشت</h2>
+                        <div id="finger_map"></div>
+                    </div>
+                </div>
+            </div>
+            <footer>
+                <ul>
+                    <li><span class="copy"><span class="suit" aria-hidden="true">♠</span>تایپیست</span></li>
+                    <li><span class="note">نرم‌افزار آزاد با مجوز MIT</span></li>
+                    <li><a href="https://github.com/shahverd/typist" id="engage" target="_blank" rel="noopener"><span class="suit red" aria-hidden="true">♦</span>گیت‌هاب</a></li>
+                    <li><a class="rate_link" href="https://chromewebstore.google.com/detail/lkdccdhdmdolnlhdebnmjfeieamofadf/reviews?hl=fa" target="_blank" rel="noopener"><span class="suit red" aria-hidden="true">♥</span>امتیاز دهید <span class="stars" aria-hidden="true">★★★★★</span></a></li>
+                </ul>
+            </footer>
+        </div>
+    </div>
+
+    <script src="../assets/js/storage.js"></script>
+    <script src="../assets/js/dashboard.js"></script>
+
+    <script src="../assets/js/rate.js"></script>
+    <script src="../assets/js/devtools.js"></script>
+</body>
+
+</html>

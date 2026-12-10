@@ -1,0 +1,94 @@
+/* Typist — letterpress identity.
+   Everything is type: two voices (B Titr for titles, Noto Naskh for reading),
+   black and vermilion ink on cream paper, rules and bars made of characters.
+   No boxes, no rounded corners, no shadows. */
+
+@font-face { font-family: "textFont"; src: url(../fonts/noto_naskh.ttf); }
+@font-face { font-family: "titrFont"; src: url(../fonts/jomhuri.ttf); }
+@font-face {
+    font-family: "BTitr";
+    src: local("B Titr"), local("BTitr"), url(../fonts/BTitr.woff2) format("woff2");
+    font-weight: 400 700;
+    font-display: swap;
+}
+
+:root {
+    --paper: #f3ecda;
+    --ink: #1f1a14;
+    --red: #8a1f17;
+    --mute: #6f6556;
+    --faint: #b3a88f;
+    --titr: "BTitr", "titrFont", serif;
+}
+
+* { font-family: "textFont"; direction: rtl; }
+
+body, html, h1, h2, h3, h4 { padding: 0; margin: 0; }
+h1, h2, h3, h4 { font-family: var(--titr); font-weight: 700; }
+b, strong { font-weight: 700; }
+
+@media only screen and (max-device-width: 1280px) { html { font-size: 6px; } }
+@media only screen and (min-device-width: 1281px) { html { font-size: 9px; } }
+
+body { background: var(--paper); color: var(--ink); height: 100%; }
+::selection { background: var(--red); color: var(--paper); }
+hr { display: none; }
+
+#main { position: relative; max-width: 100rem; margin: auto; }
+.hidden, .template { display: none; }
+
+.blnk { border-bottom: 2px solid var(--red); animation: blink 0.5s ease-in-out infinite; }
+@keyframes blink { 0% { border-color: transparent; } 100% { border-color: var(--red); } }
+
+/* ---- suits: the little printer's ornaments in front of menu items ---- */
+.suit { display: inline-block; font: 400 1.1em/1 serif; color: var(--ink); margin-inline-end: 0.4em; vertical-align: -0.04em; }
+.suit.red { color: var(--red); }
+
+/* ---- navbar & footer: words, suits and a rule of "═" ---- */
+nav, footer { color: var(--ink); text-indent: 0; }
+nav { padding: 10px 4px 0; margin-bottom: 24px; }
+footer { padding: 0 4px 8px; margin-top: 28px; text-align: start; font-size: inherit; }
+nav ul, footer ul { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 26px; list-style: none; margin: 0; padding: 0; }
+nav li:first-child, footer li:first-child { margin-left: auto; }
+nav a, footer a, footer .copy {
+    display: inline-block; font: 700 19px/54px var(--titr); color: var(--ink);
+    text-decoration: none; white-space: nowrap;
+}
+nav li:first-child a, footer li:first-child .copy { font-size: 30px; }
+footer .copy { font-size: 24px; }
+footer .note { font: 400 14px/54px textFont; color: var(--mute); }
+nav a:hover, nav a:focus-visible, footer a:hover, footer a:focus-visible,
+nav a[aria-current="page"] { color: var(--red); }
+nav a[aria-current="page"] {
+    text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 9px; text-decoration-color: var(--red);
+}
+.nav_tools { margin-inline-start: 22px; }
+.nav_tools a { font: 400 28px/54px serif; color: var(--red); }
+.nav_tools a:hover, .nav_tools a:focus-visible { color: var(--ink); }
+nav::after, footer::before {
+    content: "════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════"; display: block; overflow: hidden; white-space: nowrap;
+    font: 14px/1 serif; color: var(--ink); opacity: 0.8;
+}
+footer a.rate_link .stars { color: #b07a00; letter-spacing: 2px; font-family: sans-serif; font-size: 0.8em; }
+
+/* ---- review dialog (rate.js): a printed notice ---- */
+#rate_dialog {
+    max-width: 440px; width: calc(100% - 32px); padding: 18px 28px 14px; text-align: center;
+    background: var(--paper); color: var(--ink); border: 0; border-radius: 0; box-shadow: none;
+}
+#rate_dialog::backdrop { background: rgba(31, 26, 20, 0.6); }
+#rate_dialog::before, #rate_dialog::after {
+    content: "════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════"; display: block; overflow: hidden; white-space: nowrap; font: 14px/1 serif; color: var(--ink);
+}
+#rate_dialog h2 { font: 700 26px/1.8 var(--titr); color: var(--ink); margin: 10px 0 0; }
+#rate_dialog .rate_stars { font: 32px/1.3 sans-serif; color: #b07a00; letter-spacing: 6px; direction: ltr; }
+#rate_dialog p { font-size: 16px; line-height: 2.1; margin: 4px 0 14px; }
+#rate_dialog .rate_actions { display: flex; flex-direction: column; gap: 2px; align-items: center; margin-bottom: 8px; }
+#rate_dialog .rate_primary { font: 700 22px/2.2 var(--titr); color: var(--red); text-decoration: none; }
+#rate_dialog .rate_primary:hover { color: var(--ink); }
+#rate_dialog .rate_primary:focus, #rate_dialog button:focus { outline: 0; }
+#rate_dialog .rate_primary:focus-visible, #rate_dialog button:focus-visible { outline: 1px dotted var(--red); outline-offset: 4px; }
+#rate_dialog button { font: 700 16px/2 var(--titr); color: var(--ink); background: none; border: 0; cursor: pointer; padding: 0 4px; }
+#rate_dialog button:hover, #rate_dialog button:focus-visible { color: var(--red); }
+#rate_dialog .rate_actions button { font: 400 14px/2 textFont; color: var(--mute); }
+#rate_dialog .rate_actions button:hover, #rate_dialog .rate_actions button:focus-visible { color: var(--red); }

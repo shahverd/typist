@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 402" role="img" aria-label="نقشهٔ ده انگشت: میزان جوهر هر انگشت نشان‌دهندهٔ میزان اشتباه آن است">
+  <title>نقشهٔ ده انگشت</title>
+  <!-- Hand shape: "hand-back-left" from Material Design Icons by Pictogrammers (Apache License 2.0).
+       See LICENSE-mdi.txt. Ink levels are filled in by assets/js/dashboard.js. -->
+  <style>
+    .hand .body { fill: #f3ecda; }
+    .hand .outline { fill: none; stroke: #1f1a14; stroke-width: .11; stroke-linejoin: round; }
+    .finger .ink { fill: #8a1f17; opacity: .92; }
+    .fname { font: 700 12px serif; fill: #1f1a14; }
+    .fpct { font: 700 16px serif; fill: #8a1f17; }
+    .flabel.nodata .fpct { fill: #b3a88f; }
+    .hand_name { font: 700 14px serif; fill: #6f6556; }
+    .rule { stroke: #b3a88f; stroke-width: 1; }
+    .mark { font: 400 20px serif; fill: #8a1f17; }
+    .mark.best { fill: #1f1a14; }
+  </style>
+  <defs>
+    <path id="hand-shape" d="M3 16V5.75C3 5.06 3.56 4.5 4.25 4.5S5.5 5.06 5.5 5.75V12H6.5V2.75C6.5 2.06 7.06 1.5 7.75 1.5C8.44 1.5 9 2.06 9 2.75V12H10V1.25C10 .56 10.56 0 11.25 0S12.5 .56 12.5 1.25V12H13.5V3.25C13.5 2.56 14.06 2 14.75 2S16 2.56 16 3.25V15H16.75L18.16 11.47C18.38 10.92 18.84 10.5 19.4 10.31L20.19 10.05C21 9.79 21.74 10.58 21.43 11.37L18.4 19C17.19 22 14.26 24 11 24C6.58 24 3 20.42 3 16Z"/>
+    <clipPath id="hand-clip"><use href="#hand-shape"/></clipPath>
+    <!-- the thumb alone: everything beyond the cut where it leaves the palm -->
+    <clipPath id="thumb-clip"><polygon points="16.75,15 18.4,19.3 23,19.3 23,8 17.6,8"/></clipPath>
+  </defs>
+  <g class="hand" transform="translate(8,28) scale(13)">
+    <use class="body" href="#hand-shape"/>
+    <g clip-path="url(#hand-clip)">
+      <g class="finger" data-finger="lp" data-h="7.5" data-tip="63,76" transform="translate(4.25,12.0)"><rect class="ink" x="-1.75" y="0" width="3.5" height="0"/></g>
+      <g class="finger" data-finger="lr" data-h="10.5" data-tip="109,38" transform="translate(7.75,12.0)"><rect class="ink" x="-1.75" y="0" width="3.5" height="0"/></g>
+      <g class="finger" data-finger="lm" data-h="12" data-tip="154,18" transform="translate(11.25,12.0)"><rect class="ink" x="-1.75" y="0" width="3.5" height="0"/></g>
+      <g class="finger" data-finger="li" data-h="10" data-tip="200,44" transform="translate(14.75,12.0)"><rect class="ink" x="-1.75" y="0" width="4" height="0"/></g>
+      <g clip-path="url(#thumb-clip)"><g class="finger" data-finger="lt" data-h="7.6" data-pad="1.5" data-tip="288,142" transform="translate(16.92,18.49) rotate(27)"><rect class="ink" x="-4.5" y="0" width="9" height="0"/></g></g>
+    </g>
+    <use class="outline" href="#hand-shape"/>
+  </g>
+  <g class="hand" transform="translate(672,28) scale(-13,13)">
+    <use class="body" href="#hand-shape"/>
+    <g clip-path="url(#hand-clip)">
+      <g class="finger" data-finger="rp" data-h="7.5" data-tip="617,76" transform="translate(4.25,12.0)"><rect class="ink" x="-1.75" y="0" width="3.5" height="0"/></g>
+      <g class="finger" data-finger="rr" data-h="10.5" data-tip="571,38" transform="translate(7.75,12.0)"><rect class="ink" x="-1.75" y="0" width="3.5" height="0"/></g>
+      <g class="finger" data-finger="rm" data-h="12" data-tip="526,18" transform="translate(11.25,12.0)"><rect class="ink" x="-1.75" y="0" width="3.5" height="0"/></g>
+      <g class="finger" data-finger="ri" data-h="10" data-tip="480,44" transform="translate(14.75,12.0)"><rect class="ink" x="-1.75" y="0" width="4" height="0"/></g>
+      <g clip-path="url(#thumb-clip)"><g class="finger" data-finger="rt" data-h="7.6" data-pad="1.5" data-tip="392,142" transform="translate(16.92,18.49) rotate(27)"><rect class="ink" x="-4.5" y="0" width="9" height="0"/></g></g>
+    </g>
+    <use class="outline" href="#hand-shape"/>
+  </g>
+  <g id="labels">
+  <g class="flabel" data-finger="lp"><text class="fname" x="63" y="366" text-anchor="middle">کوچک</text><text class="fpct" x="63" y="388" text-anchor="middle">—</text></g>
+  <g class="flabel" data-finger="lr"><text class="fname" x="109" y="366" text-anchor="middle">انگشتری</text><text class="fpct" x="109" y="388" text-anchor="middle">—</text></g>
+  <g class="flabel" data-finger="lm"><text class="fname" x="154" y="366" text-anchor="middle">میانی</text><text class="fpct" x="154" y="388" text-anchor="middle">—</text></g>
+  <g class="flabel" data-finger="li"><text class="fname" x="200" y="366" text-anchor="middle">اشاره</text><text class="fpct" x="200" y="388" text-anchor="middle">—</text></g>
+  <g class="flabel" data-finger="lt"><text class="fname" x="263" y="366" text-anchor="middle">شست</text><text class="fpct" x="263" y="388" text-anchor="middle">—</text></g>
+  <g class="flabel" data-finger="rp"><text class="fname" x="617" y="366" text-anchor="middle">کوچک</text><text class="fpct" x="617" y="388" text-anchor="middle">—</text></g>
+  <g class="flabel" data-finger="rr"><text class="fname" x="571" y="366" text-anchor="middle">انگشتری</text><text class="fpct" x="571" y="388" text-anchor="middle">—</text></g>
+  <g class="flabel" data-finger="rm"><text class="fname" x="526" y="366" text-anchor="middle">میانی</text><text class="fpct" x="526" y="388" text-anchor="middle">—</text></g>
+  <g class="flabel" data-finger="ri"><text class="fname" x="480" y="366" text-anchor="middle">اشاره</text><text class="fpct" x="480" y="388" text-anchor="middle">—</text></g>
+  <g class="flabel" data-finger="rt"><text class="fname" x="417" y="366" text-anchor="middle">شست</text><text class="fpct" x="417" y="388" text-anchor="middle">—</text></g>
+  </g>
+  <g id="hand_names">
+    <text class="hand_name" x="144.5" y="264.6" text-anchor="middle">دست چپ</text>
+    <text class="hand_name" x="535.5" y="264.6" text-anchor="middle">دست راست</text>
+  </g>
+  <g id="marks"></g>
+</svg>

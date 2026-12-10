@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="fa" style="height:100%">
+
+<head>
+    <meta charset="UTF-8">
+    <title>تایپیست - فهرست تمرین‌ها</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link rel="icon" type="image/x-icon" href="../assets/icons/favicon.ico">
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/pages.css">
+</head>
+
+<body class="page">
+    <div id="main">
+        <div id="content">
+
+            <div id="text">
+                <nav>
+                    <ul>
+                        <li><a id="home_link" href="practice.html?ai"><span class="suit" aria-hidden="true">♠</span>تایپیست</a></li>
+                        <li><a href="lessons.html" aria-current="page"><span class="suit red" aria-hidden="true">♥</span>تمرین‌ها</a></li>
+                        <li><a href="learn.html"><span class="suit red" aria-hidden="true">♦</span>آموزش</a></li>
+                        <li><a href="about.html"><span class="suit" aria-hidden="true">♣</span>درباره</a></li>
+                        <li class="nav_tools"><a href="settings.html" title="تنظیمات" aria-label="تنظیمات">⚙&#xFE0E;</a></li>
+                    </ul>
+                </nav>
+                <div id="lessons">
+                    <h1>فهرست تمرین‌ها</h1>
+
+                    <p class="intro">پیشنهاد می‌کنیم اول مدتی تمرین‌های عمومی را انجام دهید تا از روی آمار، ضعف‌های خود را بشناسید؛ بعد اگر لازم بود سراغ درس‌های دیگر بروید. برای پیشرفت، با خودتان مسابقه بگذارید و بکوشید رکورد خودتان را بشکنید.</p>
+
+                    <h2>تمرین‌های عمومی</h2>
+                    <ul id="content_list" class="toc">
+                        <li class="template">
+                            <a href=""><span class="name"></span></a>
+                            <span class="leader" aria-hidden="true"></span>
+                            <span class="stat_line">میانگین <b class="avg">0</b> · بهترین <b class="max">0</b> · <b class="count"></b> بار</span>
+                            <button class="reset_stats" title="پاک کردن آمار" aria-label="پاک کردن آمار">&#8634;</button>
+                        </li>
+                    </ul>
+
+                    <div class="panel">
+                        <h2>متن دلخواه</h2>
+                        <textarea id="custom_text" rows="3" placeholder="متن فارسی دلخواه خود را اینجا بچسبانید"></textarea>
+                        <button id="custom_start">تمرین با این متن</button>
+                    </div>
+
+                    <h2>بر اساس انگشت‌ها</h2>
+                    <ul id="finger_list" class="toc"></ul>
+
+                    <h2>بر اساس حروف <span class="sub">برای دیدن آمار، نشانگر ماوس را روی هر حرف ببرید</span></h2>
+                    <div id="letter_list"></div>
+                </div>
+            </div>
+            <footer>
+                <ul>
+                    <li><span class="copy"><span class="suit" aria-hidden="true">♠</span>تایپیست</span></li>
+                    <li><span class="note">نرم‌افزار آزاد با مجوز MIT</span></li>
+                    <li><a href="https://github.com/shahverd/typist" id="engage" target="_blank" rel="noopener"><span class="suit red" aria-hidden="true">♦</span>گیت‌هاب</a></li>
+                    <li><a class="rate_link" href="https://chromewebstore.google.com/detail/lkdccdhdmdolnlhdebnmjfeieamofadf/reviews?hl=fa" target="_blank" rel="noopener"><span class="suit red" aria-hidden="true">♥</span>امتیاز دهید <span class="stars" aria-hidden="true">★★★★★</span></a></li>
+                </ul>
+            </footer>
+        </div>
+    </div>
+
+    <script src="../assets/js/storage.js"></script>
+    <script src="../assets/js/lessons.js"></script>
+
+    <script src="../assets/js/rate.js"></script>
+    <script src="../assets/js/devtools.js"></script>
+</body>
+
+</html>

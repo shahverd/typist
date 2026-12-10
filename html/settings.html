@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="fa" style="height:100%">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>تایپیست - تنظیمات</title>
+    <link rel="icon" type="image/x-icon" href="../assets/icons/favicon.ico">
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/pages.css">
+</head>
+
+<body class="page">
+
+    <div id="main">
+        <div id="content">
+
+            <div id="text">
+                <nav>
+                    <ul>
+                        <li><a id="home_link" href="practice.html?ai"><span class="suit" aria-hidden="true">♠</span>تایپیست</a></li>
+                        <li><a href="lessons.html"><span class="suit red" aria-hidden="true">♥</span>تمرین‌ها</a></li>
+                        <li><a href="learn.html"><span class="suit red" aria-hidden="true">♦</span>آموزش</a></li>
+                        <li><a href="about.html"><span class="suit" aria-hidden="true">♣</span>درباره</a></li>
+                        <li class="nav_tools"><a href="settings.html" aria-current="page" title="تنظیمات" aria-label="تنظیمات">⚙&#xFE0E;</a></li>
+                    </ul>
+                </nav>
+
+                <h1>تنظیمات</h1>
+
+                <div id="settings_list">
+
+                    <div class="row">
+                        <span>
+                            <span class="label">پخش صدا</span><br>
+                            <span class="desc">صدای فشردن کلید، خطا و پایان تمرین</span>
+                        </span>
+                        <label class="switch">
+                            <input type="checkbox" id="set_sound">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+
+                    <div class="row">
+                        <span>
+                            <span class="label">نمایش صفحه‌کلید</span><br>
+                            <span class="desc">نمایش صفحه‌کلید مجازی در صفحهٔ تمرین</span>
+                        </span>
+                        <label class="switch">
+                            <input type="checkbox" id="set_keyboard">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+
+                    <div class="row">
+                        <span>
+                            <span class="label">معیار سرعت نمایشی</span><br>
+                            <span class="desc">کدام سرعت به‌عنوان عدد اصلی نمایش داده شود</span>
+                        </span>
+                        <span class="metric_group">
+                            <label><input type="radio" name="metric" value="gross"><span>ناخالص</span></label>
+                            <label><input type="radio" name="metric" value="net"><span>خالص</span></label>
+                        </span>
+                    </div>
+
+                    <div class="row">
+                        <span>
+                            <span class="label">تبدیل «أ» به «ا»</span><br>
+                            <span class="desc">در متن تمرین، «رأی» می‌شود «رای»</span>
+                        </span>
+                        <label class="check">
+                            <input type="checkbox" id="set_alef" aria-label="تبدیل «أ» به «ا»">
+                            <span class="box"></span>
+                        </label>
+                    </div>
+
+                    <div class="row">
+                        <span>
+                            <span class="label">تبدیل «ؤ» به «و»</span><br>
+                            <span class="desc">در متن تمرین، «مؤمن» و «رؤیا» می‌شوند «مومن» و «رویا»</span>
+                        </span>
+                        <label class="check">
+                            <input type="checkbox" id="set_waw" aria-label="تبدیل «ؤ» به «و»">
+                            <span class="box"></span>
+                        </label>
+                    </div>
+
+                    <div class="row">
+                        <span>
+                            <span class="label">تبدیل «ئ» به «ی»</span><br>
+                            <span class="desc">در متن تمرین، «رئیس»، «پائیز» و «پنگوئن» می‌شوند «رییس»، «پاییز» و «پنگوین»</span>
+                        </span>
+                        <label class="check">
+                            <input type="checkbox" id="set_yeh" aria-label="تبدیل «ئ» به «ی»">
+                            <span class="box"></span>
+                        </label>
+                    </div>
+
+                    <div class="row">
+                        <span>
+                            <span class="label">پشتیبان‌گیری از داده‌ها</span><br>
+                            <span class="desc">دانلود کل آمار و تنظیمات به‌صورت یک فایل JSON</span>
+                        </span>
+                        <button class="btn" id="btn_export">دریافت فایل</button>
+                    </div>
+
+                    <div class="row">
+                        <span>
+                            <span class="label">بازیابی داده‌ها</span><br>
+                            <span class="desc">جایگزینی تمام داده‌ها با فایل پشتیبان (داده‌های فعلی پاک می‌شوند)</span>
+                        </span>
+                        <span>
+                            <button class="btn" id="btn_import">انتخاب فایل</button>
+                            <input type="file" id="import_file" accept="application/json,.json">
+                            <div id="import_status"></div>
+                        </span>
+                    </div>
+
+                    <div class="row">
+                        <span>
+                            <span class="label">پاک کردن همهٔ داده‌ها</span><br>
+                            <span class="desc">حذف کامل آمار، تاریخچه و تنظیمات (غیرقابل بازگشت)</span>
+                        </span>
+                        <span>
+                            <button class="btn danger" id="btn_reset">پاک کردن همه</button>
+                            <div id="reset_status"></div>
+                        </span>
+                    </div>
+
+                </div>
+            </div>
+            <footer>
+                <ul>
+                    <li><span class="copy"><span class="suit" aria-hidden="true">♠</span>تایپیست</span></li>
+                    <li><span class="note">نرم‌افزار آزاد با مجوز MIT</span></li>
+                    <li><a href="https://github.com/shahverd/typist" id="engage" target="_blank" rel="noopener"><span class="suit red" aria-hidden="true">♦</span>گیت‌هاب</a></li>
+                    <li><a class="rate_link" href="https://chromewebstore.google.com/detail/lkdccdhdmdolnlhdebnmjfeieamofadf/reviews?hl=fa" target="_blank" rel="noopener"><span class="suit red" aria-hidden="true">♥</span>امتیاز دهید <span class="stars" aria-hidden="true">★★★★★</span></a></li>
+                </ul>
+            </footer>
+        </div>
+    </div>
+
+    <script src="../assets/js/storage.js"></script>
+    <script src="../assets/js/settings.js"></script>
+
+    <script src="../assets/js/rate.js"></script>
+    <script src="../assets/js/devtools.js"></script>
+</body>
+
+</html>

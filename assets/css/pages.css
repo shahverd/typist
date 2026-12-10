@@ -1,0 +1,188 @@
+/* Reading pages: lessons, dashboard, settings, learn, about. */
+body.page { background: var(--paper); min-height: 100%; height: auto; }
+.page #main { max-width: 860px; padding: 0 12px; height: auto; }
+.page #text { font-size: 18px; line-height: 2.1; }
+
+/* Titles: centred, with a fleuron instead of a rule. Sections get a "§". */
+.page #text h1 { font: 700 34px/1.7 var(--titr); text-align: center; margin: 30px 0 20px; }
+.page #text h1::after { content: "❦"; display: block; font: 400 24px/1.2 serif; color: var(--red); margin-top: 2px; }
+.page #text h2 { font: 700 22px/1.8 var(--titr); margin: 30px 0 6px; }
+.page #text h2::before { content: "§"; color: var(--red); font: 400 0.95em serif; margin-inline-end: 0.5em; }
+
+/* Prose: justified, paragraphs marked by indentation, as in a book. */
+.page article { max-width: 700px; margin: auto; }
+.page article p { font-size: 18px; line-height: 2.2; margin: 0; text-align: justify; text-indent: 1.8em; }
+.page article h1 + p, .page article h2 + p, .page article figure + p { text-indent: 0; }
+.page figure { margin: 22px 0; }
+.page figure img { max-width: 100%; mix-blend-mode: multiply; }
+.page figcaption { font-size: 14px; color: var(--mute); text-align: center; }
+.page figcaption::before { content: "❧ "; color: var(--red); }
+
+/* Shared: a "contents page" list and typeset controls */
+.page .panel { margin: 24px 0; }
+
+/* ---- dashboard ---- */
+.page .cards { margin: 14px 0 8px; }
+.page .stats_table { width: 100%; table-layout: fixed; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.page .stats_table th, .page .stats_table td { padding: 0 8px; text-align: center; border: 0; }
+.page .stats_table tr.rule td { padding: 0; overflow: hidden; max-width: 0; white-space: nowrap; font: 14px/1 serif; color: var(--ink); }
+.page .stats_table tr.heavy td::before { content: "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"; }
+.page .stats_table tr.thin td::before { content: "────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────"; }
+.page .stats_table th { font: 700 12px/1.9 var(--titr); color: var(--red); }
+.page .stats_table tbody td { font: 700 21px/1.45 textFont; color: var(--ink); }
+.page .stats_table tbody td:first-child { color: var(--red); }
+
+.page #trend_svg { width: 100%; height: auto; display: block; }
+.page #trend_svg .axis { stroke: var(--ink); stroke-width: 1; }
+.page #trend_svg .grid { stroke: var(--faint); stroke-width: 1; stroke-dasharray: 1 4; stroke-linecap: round; }
+.page #trend_svg .line { fill: none; stroke: var(--ink); stroke-width: 1.4; }
+.page #trend_svg .area { display: none; }
+.page #trend_svg .dot { fill: var(--red); }
+.page #trend_svg text { font: 11px textFont; fill: var(--mute); }
+
+.page #lessons_table_wrap { overflow-x: auto; }
+.page #lessons_table { width: 100%; border-collapse: collapse; font-size: 16px; line-height: 2; font-variant-numeric: tabular-nums; }
+.page #lessons_table th, .page #lessons_table td { padding: 1px 10px; text-align: center; border: 0; }
+.page #lessons_table tr.rule td { padding: 0; overflow: hidden; max-width: 0; white-space: nowrap; font: 14px/1 serif; color: var(--ink); }
+.page #lessons_table tr.heavy td::before { content: "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"; }
+.page #lessons_table tr.thin td::before { content: "────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────"; }
+.page #lessons_table th { font: 700 14px/2.2 var(--titr); color: var(--red); }
+.page #lessons_table td.name { font: 700 17px/2 var(--titr); text-align: right; }
+.page #lessons_table tbody tr:hover td { color: var(--red); }
+.page #lessons_table td.link a { color: var(--red); text-decoration: none; font: 700 15px var(--titr); }
+.page #lessons_table td.link a::before { content: "☞ "; font: 400 1em serif; }
+.page #lessons_table td.link a:hover { color: var(--ink); }
+.page .empty { font-size: 16px; color: var(--mute); text-align: center; padding: 12px; }
+
+.page #char_bars .char_row { display: flex; align-items: center; gap: 18px; margin: 2px 0; }
+.page #char_bars .ch { font: 700 30px/1.5 textFont; width: 40px; text-align: center; flex: 0 0 auto; }
+.page #char_bars .bar { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; direction: rtl; font: 400 20px/1 "DejaVu Sans Mono", Menlo, Consolas, "Courier New", monospace; }
+.page #char_bars .bar .on { color: var(--red); }
+.page #char_bars .bar .off { color: var(--faint); }
+.page #char_bars .pct { font: 400 14px textFont; color: var(--mute); white-space: nowrap; width: 90px; flex: 0 0 auto; text-align: left; }
+
+/* ---- fingers: ten glass tubes, filled with red ink in proportion to mistakes ---- */
+.page #finger_map .finger_svg { max-width: 680px; margin: 6px auto 0; }
+.page #finger_map svg { width: 100%; height: auto; display: block; overflow: visible; }
+.page #finger_map .hand .body { fill: var(--paper); }
+.page #finger_map .hand .outline { fill: none; stroke: var(--ink); stroke-width: 0.11; stroke-linejoin: round; }
+.page #finger_map .finger .ink { fill: var(--red); opacity: 0.92; transition: height 0.4s, y 0.4s; }
+.page #finger_map .fname { font: 700 13px var(--titr); fill: var(--ink); }
+.page #finger_map .fpct { font: 700 16px textFont; fill: var(--red); direction: ltr; }
+.page #finger_map .flabel.nodata .fpct { fill: var(--faint); }
+.page #finger_map .rule { stroke: var(--faint); stroke-width: 1; }
+.page #finger_map .mark { font: 400 20px serif; fill: var(--red); }
+.page #finger_map .mark.best { fill: var(--ink); }
+.page #finger_map .hand_name { font: 700 14px var(--titr); fill: var(--mute); }
+.page .finger_note { font-size: 15px; line-height: 2; color: var(--mute); text-align: center; margin: 4px 0 0; }
+.page .finger_note.summary { font-size: 17px; color: var(--ink); display: flex; flex-wrap: wrap; justify-content: center; gap: 0 28px; }
+.page .finger_note .weak { color: var(--red); }
+.page .finger_note b { font-family: var(--titr); }
+
+/* ---- lessons: a table of contents, with dotted leaders ---- */
+.page .toc { list-style: none; padding: 0; margin: 12px 0; }
+.page .toc li { display: flex; align-items: baseline; gap: 10px; position: relative; padding: 0; }
+.page .toc li.template { display: none; }
+.page .toc a { text-decoration: none; color: var(--ink); }
+.page .toc .name { font: 700 21px/2 var(--titr); }
+.page .toc li:hover .name { color: var(--red); }
+.page .toc .leader { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; color: var(--faint); font: 14px/1 serif; }
+.page .toc .leader::after { content: "· · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · ·"; }
+.page .toc .stat_line { font: 400 14px/1.8 textFont !important; color: var(--mute); white-space: nowrap; opacity: 1; }
+.page .toc .stat_line b { color: var(--red); }
+.page #letter_list { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 8px; }
+.page #letter_list a { min-width: 44px; text-align: center; text-decoration: none; color: var(--ink); font: 700 30px/1.8 textFont; }
+.page #letter_list a.done { color: var(--red); }
+.page #letter_list a.off { color: var(--faint); opacity: 0.7; cursor: not-allowed; }
+.page #text h2 .sub { font: 400 14px/1.8 textFont; color: var(--mute); margin-inline-start: 0.8em; }
+.page #text p.intro { max-width: 700px; margin: 0 auto; text-align: center; }
+.page #letter_list a[href]:hover, .page #letter_list a[href]:focus-visible { color: var(--red); outline: 1px dotted var(--red); }
+.page .reset_stats { background: none; border: 0; color: var(--mute); cursor: pointer; font: 18px serif !important; padding: 0 4px; }
+.page .reset_stats:hover { color: var(--red); }
+.page #custom_text {
+    box-sizing: border-box; width: 100%; resize: vertical; font: 17px/2 textFont; color: var(--ink);
+    background: transparent; border: 1px dotted var(--ink); border-radius: 0; padding: 8px 14px;
+}
+.page #custom_text:focus { outline: 0; border-style: solid; border-color: var(--red); }
+.page #custom_start, .page .btn { font: 700 19px/2 var(--titr); color: var(--ink); background: none; border: 0; border-radius: 0; padding: 0; cursor: pointer; }
+.page #custom_start::before, .page .btn::before { content: "☞ "; font: 400 1em serif; color: var(--red); }
+.page #custom_start:hover, .page .btn:hover, .page #custom_start:focus-visible, .page .btn:focus-visible { color: var(--red); outline: 0; }
+.page .btn.danger { color: var(--red); }
+.page .btn.danger:hover { color: var(--ink); }
+
+/* ---- settings: toggles are words ("● روشن" / "○ خاموش") ---- */
+.page #settings_list { font-size: 17px; }
+.page #settings_list .row { display: flex; align-items: flex-start; gap: 10px; padding: 10px 0; }
+.page #settings_list .row > :first-child { order: 1; }
+.page #settings_list .row::after { content: "· · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · ·"; order: 2; flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; color: var(--faint); font: 14px/44px serif; }
+.page #settings_list .row > :last-child { order: 3; }
+.page #text #settings_list .label { font: 700 21px/2 var(--titr); }
+.page #text #settings_list .desc { font: 400 14px/1.6 textFont; color: var(--mute); }
+.page .switch { position: relative; display: inline-block; flex-shrink: 0; font: 700 17px/44px var(--titr); }
+.page .switch input { position: absolute; opacity: 0; width: 0; height: 0; }
+.page .switch .slider { cursor: pointer; }
+.page .switch .slider::before { content: "○ خاموش"; color: var(--mute); }
+.page .switch input:checked + .slider::before { content: "● روشن"; color: var(--red); }
+.page .switch input:focus-visible + .slider { outline: 1px dotted var(--red); outline-offset: 4px; }
+/* Checkboxes: a printer's ballot box, ticked in red ink. */
+.page .check { position: relative; flex-shrink: 0; font: 400 26px/44px serif; cursor: pointer; }
+.page .check input { position: absolute; opacity: 0; width: 0; height: 0; }
+.page .check .box::before { content: "☐"; font-family: serif; color: var(--mute); }
+.page .check input:checked + .box::before { content: "☑\FE0E"; color: var(--red); }
+.page .check input:focus-visible + .box { outline: 1px dotted var(--red); outline-offset: 4px; }
+.page .metric_group { display: inline-flex; gap: 18px; }
+.page .metric_group label { font: 700 17px/44px var(--titr); color: var(--mute); cursor: pointer; }
+.page .metric_group input { display: none; }
+.page .metric_group label span::before { content: "○ "; font: 400 1em serif; }
+.page .metric_group input:checked + span { color: var(--red); }
+.page .metric_group input:checked + span::before { content: "● "; }
+.page #import_status, .page #reset_status { font-size: 14px; min-height: 1.5em; }
+.page #import_status.ok, .page #reset_status.ok { color: #3d5a2a; }
+.page #import_status.err, .page #reset_status.err { color: var(--red); }
+.page #import_file { display: none; }
+
+/* ---- prose extras (learn, about): formula, numbered steps, footnote, ornament, colophon ---- */
+.page article .formula, .page article .formula * {
+    direction: ltr; unicode-bidi: isolate; font-family: "Times New Roman", Georgia, serif; font-style: italic;
+}
+.page article .formula { text-align: center; text-indent: 0; margin: 10px 0; font-size: 23px; line-height: 2; letter-spacing: 0.03em; }
+.page article .formula + p { text-indent: 0; }
+.page article .mark { color: var(--red); font-family: serif; }
+.page article sup.mark { font-size: 0.8em; line-height: 0; margin-inline-start: 2px; }
+.page article p.footnote { font-size: 15px; line-height: 2; color: var(--mute); text-indent: 0; margin-top: 8px; }
+.page article p.footnote::before {
+    content: "──────────"; display: block; color: var(--faint); font: 14px/1 serif; margin-bottom: 4px;
+}
+.page article ol.steps { list-style: none; counter-reset: step; margin: 6px 0 10px; padding: 0; }
+.page article ol.steps li {
+    counter-increment: step; position: relative; padding-inline-start: 2.4em;
+    font-size: 18px; line-height: 2.2; text-align: justify;
+}
+.page article ol.steps li::before {
+    content: counter(step, persian) "."; position: absolute; inset-inline-start: 0; top: 0;
+    font: 700 21px/2.1 var(--titr); color: var(--red);
+}
+.page article .ornament { text-align: center; text-indent: 0; color: var(--red); font: 400 24px/1 serif; margin: 26px 0 2px; }
+.page article .signoff { text-align: center; text-indent: 0; font: 700 18px/2 var(--titr); }
+
+.page .colophon { max-width: 700px; margin: 30px auto 0; text-align: center; }
+.page .colophon::before { content: "───────  ❧  ───────"; display: block; color: var(--red); font: 400 18px/1.6 serif; }
+.page .colophon p { margin: 0; }
+.page .colophon .role { font: 400 14px/2 textFont; color: var(--mute); margin-top: 6px; }
+.page .colophon .name, .page .colophon .site, .page .colophon .site a {
+    direction: ltr; unicode-bidi: isolate; font-family: "Times New Roman", Georgia, serif;
+}
+.page .colophon .name { font-size: 24px; line-height: 1.5; letter-spacing: 0.14em; font-variant: small-caps; }
+.page .colophon .site { font-size: 16px; line-height: 1.9; font-style: italic; letter-spacing: 0.06em; }
+.page .colophon .site a { color: var(--red); text-decoration: none; border-bottom: 1px dotted var(--red); }
+.page .colophon .site a:hover { color: var(--ink); border-bottom-color: var(--ink); }
+
+/* ---- what's new (whatsnew.html) ---- */
+.page #text #whatsnew h1 { font-size: 46px; color: var(--red); }
+.page #whatsnew .version { text-align: center; text-indent: 0; color: var(--mute); }
+.page #whatsnew .start { text-align: center; text-indent: 0; margin-top: 32px; }
+.page #whatsnew .start a { font: 700 28px/2 var(--titr); color: var(--red); text-decoration: none; }
+.page #whatsnew .start a:hover { color: var(--ink); }
+
+/* ---- the logo on the about page ---- */
+.page figure.logo { margin: 0 0 26px; text-align: center; }

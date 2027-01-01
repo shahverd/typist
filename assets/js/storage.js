@@ -63,7 +63,8 @@ const DEFAULT_SETTINGS = {
     speedMetric: "gross",   // "gross" or "net" — which WPM to show as the headline
     simplifyAlefHamza: true, // practice texts: أ becomes ا
     simplifyWawHamza: true,  // practice texts: ؤ becomes و
-    simplifyYehHamza: false  // practice texts: ئ becomes ی
+    simplifyYehHamza: false, // practice texts: ئ becomes ی
+    simplifyTehMarbuta: false // practice texts: ة becomes ه
 };
 
 // Human-readable Persian names for the known lesson slugs, mirroring the
@@ -137,7 +138,8 @@ function hamzaReplacements(s) {
     return [
         [s.simplifyAlefHamza, "أ", "ا"],
         [s.simplifyWawHamza,  "ؤ", "و"],
-        [s.simplifyYehHamza,  "ئ", "ی"]
+        [s.simplifyYehHamza,  "ئ", "ی"],
+        [s.simplifyTehMarbuta, "ة", "ه"]
     ].filter(r => r[0]).map(r => [r[1], r[2]]);
 }
 

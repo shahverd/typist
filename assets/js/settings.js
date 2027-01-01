@@ -21,7 +21,8 @@
         hamza: {
             simplifyAlefHamza: $("#set_alef"),
             simplifyWawHamza:  $("#set_waw"),
-            simplifyYehHamza:  $("#set_yeh")
+            simplifyYehHamza:  $("#set_yeh"),
+            simplifyTehMarbuta: $("#set_teh_marbuta")
         },
         btnImport:  $("#btn_import"),
         importFile: $("#import_file"),

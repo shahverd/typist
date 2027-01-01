@@ -29,6 +29,17 @@ test('import coerces hostile values', () => {
     assert.strictEqual(s.getLessonStats('ai').best, 0);
 });
 
+test('teh marbuta simplification is persisted and backfilled for older settings', () => {
+    const s = load();
+    assert.strictEqual(s.getSettings().simplifyTehMarbuta, false);
+    s.setSetting('simplifyTehMarbuta', true);
+    assert.strictEqual(s.getSettings().simplifyTehMarbuta, true);
+
+    const older = load();
+    older.importJSON(JSON.stringify({ version: 2, settings: { simplifyAlefHamza: true } }));
+    assert.strictEqual(older.getSettings().simplifyTehMarbuta, false);
+});
+
 test('finger stats credit each mistake to the finger that should type the char', () => {
     const s = load();
     for (let i = 0; i < 10; i++) s.recordKeystroke('ش', i < 4);   // left pinky: 6 errors / 10

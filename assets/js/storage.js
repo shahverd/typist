@@ -147,6 +147,7 @@ function practiceTextReplacements(s) {
         [s.simplifyTehMarbuta, "ة", "ه"],
         [s.removeEzafeYeh, "ه‌ی", "ه"],
         [s.removeEzafeYeh, "هٔ", "ه"],
+        [s.removeEzafeYeh, "ۀ", "ه"],
         [s.removeHalfSpace, "\u200c", " "],
         [s.removeTanwin, "ً", ""],
         [s.removeTanwin, "ٌ", ""],

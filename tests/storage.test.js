@@ -59,6 +59,7 @@ test('practice text options remove only the selected marks and separators', () =
     assert.strictEqual(simplify('امضاء', { removeStandaloneHamza: true }), 'امضا');
     assert.strictEqual(simplify('لبه‌ی پنجره', { removeEzafeYeh: true }), 'لبه پنجره');
     assert.strictEqual(simplify('لبهٔ پنجره', { removeEzafeYeh: true }), 'لبه پنجره');
+    assert.strictEqual(simplify('خانۀ من', { removeEzafeYeh: true }), 'خانه من');
     assert.strictEqual(simplify('می‌رود', {}), 'می‌رود');
     assert.strictEqual(simplify('مُهِمّ', {}), 'مُهِمّ');
 });

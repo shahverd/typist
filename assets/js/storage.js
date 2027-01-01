@@ -64,7 +64,12 @@ const DEFAULT_SETTINGS = {
     simplifyAlefHamza: true, // practice texts: أ becomes ا
     simplifyWawHamza: true,  // practice texts: ؤ becomes و
     simplifyYehHamza: false, // practice texts: ئ becomes ی
-    simplifyTehMarbuta: false // practice texts: ة becomes ه
+    simplifyTehMarbuta: false, // practice texts: ة becomes ه
+    removeEzafeYeh: false,   // practice texts: ه‌ی / هٔ becomes ه
+    removeHalfSpace: false,  // practice texts: ZWNJ becomes a regular space
+    removeTanwin: false,     // practice texts: remove tanwin marks
+    removeHarakat: false,    // practice texts: remove fatha, kasra, damma
+    removeStandaloneHamza: false // practice texts: ء is removed
 };
 
 // Human-readable Persian names for the known lesson slugs, mirroring the
@@ -133,14 +138,30 @@ FINGERS.forEach(f => {
     LESSON_NAMES["finger-" + f.id] = f.name;
 });
 
-// [from, to] pairs for the hamza letters the settings ask to replace.
-function hamzaReplacements(s) {
+// [from, to] pairs for the text normalization options.
+function practiceTextReplacements(s) {
     return [
         [s.simplifyAlefHamza, "أ", "ا"],
         [s.simplifyWawHamza,  "ؤ", "و"],
         [s.simplifyYehHamza,  "ئ", "ی"],
-        [s.simplifyTehMarbuta, "ة", "ه"]
+        [s.simplifyTehMarbuta, "ة", "ه"],
+        [s.removeEzafeYeh, "ه‌ی", "ه"],
+        [s.removeEzafeYeh, "هٔ", "ه"],
+        [s.removeHalfSpace, "\u200c", " "],
+        [s.removeTanwin, "ً", ""],
+        [s.removeTanwin, "ٌ", ""],
+        [s.removeTanwin, "ٍ", ""],
+        [s.removeHarakat, "َ", ""],
+        [s.removeHarakat, "ِ", ""],
+        [s.removeHarakat, "ُ", ""],
+        [s.removeStandaloneHamza, "ء", ""]
     ].filter(r => r[0]).map(r => [r[1], r[2]]);
+}
+
+function simplifyPracticeText(text, settings) {
+    return practiceTextReplacements(settings).reduce(
+        (out, [from, to]) => out.split(from).join(to), text
+    );
 }
 
 // Pseudo-attempts used to pull a finger's error rate toward the overall rate

@@ -52,7 +52,7 @@ class ContentList {
 
             $(key.startsWith('finger-') ? "#finger_list" : "#content_list").appendChild(list_elem);
             if (LESSON_LETTERS[key]) {
-                list_elem.querySelector(".name").textContent += " (" + LESSON_LETTERS[key].filter(c => !hamzaReplacements(Storage.getSettings()).some(r => r[0] === c)).join(" ") + ")";
+                list_elem.querySelector(".name").textContent += " (" + LESSON_LETTERS[key].filter(c => !practiceTextReplacements(Storage.getSettings()).some(r => r[0] === c)).join(" ") + ")";
             }
         });
     }
@@ -71,7 +71,7 @@ new ContentList();
 
 // Letter lessons: a type case of single letters; practiced ones turn red,
 // ones replaced by the settings are shown switched off. Stats appear on hover.
-const replaced = new Set(hamzaReplacements(Storage.getSettings()).map(r => r[0]));
+const replaced = new Set(practiceTextReplacements(Storage.getSettings()).map(r => r[0]));
 for (const [slug, letters] of Object.entries(LESSON_LETTERS)) {
     if (!slug.startsWith('key-')) continue;
     const link = document.createElement('a');

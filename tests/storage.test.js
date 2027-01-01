@@ -2,14 +2,22 @@
 const test = require('node:test'), assert = require('node:assert'), fs = require('node:fs');
 const src = fs.readFileSync(__dirname + '/../assets/js/storage.js', 'utf8');
 
-function load() {
+function loadRuntime() {
     const data = {};
     const localStorage = {
         getItem: k => data[k] ?? null, setItem: (k, v) => { data[k] = String(v); },
         removeItem: k => { delete data[k]; }, key: i => Object.keys(data)[i],
         get length() { return Object.keys(data).length; }
     };
-    return new Function('window', src + '; return Storage;')({ localStorage });
+    return new Function('window', src + '; return { Storage, simplifyPracticeText };')({ localStorage });
+}
+
+function load() {
+    return loadRuntime().Storage;
+}
+
+function simplify(text, settings) {
+    return loadRuntime().simplifyPracticeText(text, settings);
 }
 
 test('net WPM never goes below zero', () => {
@@ -32,12 +40,27 @@ test('import coerces hostile values', () => {
 test('teh marbuta simplification is persisted and backfilled for older settings', () => {
     const s = load();
     assert.strictEqual(s.getSettings().simplifyTehMarbuta, false);
+    for (const key of ['removeEzafeYeh', 'removeHalfSpace', 'removeTanwin', 'removeHarakat', 'removeStandaloneHamza']) {
+        assert.strictEqual(s.getSettings()[key], false);
+    }
     s.setSetting('simplifyTehMarbuta', true);
     assert.strictEqual(s.getSettings().simplifyTehMarbuta, true);
 
     const older = load();
     older.importJSON(JSON.stringify({ version: 2, settings: { simplifyAlefHamza: true } }));
     assert.strictEqual(older.getSettings().simplifyTehMarbuta, false);
+});
+
+test('practice text options remove only the selected marks and separators', () => {
+    assert.strictEqual(simplify('دایرة‌المعارف', { simplifyTehMarbuta: true }), 'دایره‌المعارف');
+    assert.strictEqual(simplify('می‌رود', { removeHalfSpace: true }), 'می رود');
+    assert.strictEqual(simplify('تقریباً ٌٍ', { removeTanwin: true }), 'تقریبا ');
+    assert.strictEqual(simplify('مُهِمّ', { removeHarakat: true }), 'مهمّ');
+    assert.strictEqual(simplify('امضاء', { removeStandaloneHamza: true }), 'امضا');
+    assert.strictEqual(simplify('لبه‌ی پنجره', { removeEzafeYeh: true }), 'لبه پنجره');
+    assert.strictEqual(simplify('لبهٔ پنجره', { removeEzafeYeh: true }), 'لبه پنجره');
+    assert.strictEqual(simplify('می‌رود', {}), 'می‌رود');
+    assert.strictEqual(simplify('مُهِمّ', {}), 'مُهِمّ');
 });
 
 test('finger stats credit each mistake to the finger that should type the char', () => {

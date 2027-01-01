@@ -93,11 +93,12 @@ function normalizePersianChar(ch) {
     return ch;
 }
 
-// Hamza letters the user chose to replace with their plainer Persian forms.
-const HAMZA_REPLACEMENTS = hamzaReplacements(Storage.getSettings());
+// Text transformations selected in settings.
+const PRACTICE_TEXT_SETTINGS = Storage.getSettings();
+const PRACTICE_TEXT_REPLACEMENTS = practiceTextReplacements(PRACTICE_TEXT_SETTINGS);
 
-function simplifyHamza(text) {
-    return HAMZA_REPLACEMENTS.reduce((out, [from, to]) => out.split(from).join(to), text);
+function normalizePracticeText(text) {
+    return simplifyPracticeText(text, PRACTICE_TEXT_SETTINGS);
 }
 
 // Fisher–Yates shuffle (unbiased). Returns a new array.
@@ -134,12 +135,10 @@ window.addEventListener('keydown', function (e) {
     }
 });
 
-// Text typed with a Persian layout only: unify Arabic variants, drop diacritics
-// and unsupported characters, collapse whitespace.
+// Keep supported marks here so the user's selected settings can normalize them.
 function cleanCustomText(text) {
     return text.replace(/ي/g, 'ی').replace(/ك/g, 'ک')
-        .replace(/[\u064B-\u0652]/g, '')
-        .replace(/[^آ-یءأؤإئۀة۰-۹\u200C\s.،؛؟!:()«»\-]/g, '')
+        .replace(/[^آ-یءأؤإئۀة۰-۹\u064B-\u0654\u200C\s.،؛؟!:()«»\-]/g, '')
         .replace(/\s+/g, ' ').trim();
 }
 
@@ -151,7 +150,7 @@ const WORDS_COLLECTION_NAME = (() => {
     if (slug === 'custom' && CUSTOM_TEXT) return slug;
     const letters = LESSON_LETTERS[slug];
     // a lesson whose only letter is being replaced has nothing to drill
-    if (letters && !HAMZA_REPLACEMENTS.some(r => letters.length === 1 && r[0] === letters[0])) return slug;
+    if (letters && !PRACTICE_TEXT_REPLACEMENTS.some(r => letters.length === 1 && r[0] === letters[0])) return slug;
     return /^ai(1?[0-9])?$/.test(slug) ? slug : 'ai';
 })();
 
@@ -206,7 +205,7 @@ class Practice {
         // broke on the lexicographic sort bug; now we read a ranked list from
         // the storage layer.
         // Replaced letters are no longer practiced, so they don't take a slot.
-        let replaced = new Set(HAMZA_REPLACEMENTS.map(r => r[0]));
+        let replaced = new Set(PRACTICE_TEXT_REPLACEMENTS.map(r => r[0]));
         let hardest = Storage.topHardestChars(Infinity).filter(c => !replaced.has(c)).slice(0, 3);
         let hardestSet = new Set(hardest);
 
@@ -227,9 +226,9 @@ class Practice {
         let words;
 
         if (WORDS_COLLECTION_NAME === 'custom') {
-            words = simplifyHamza(CUSTOM_TEXT);
+            words = normalizePracticeText(CUSTOM_TEXT);
         } else {
-            let totalwords = simplifyHamza(WORD_LIST).split("|");
+            let totalwords = normalizePracticeText(WORD_LIST).split("|");
 
             words = totalwords;
 

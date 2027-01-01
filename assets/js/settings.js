@@ -4,7 +4,7 @@
 //   - sound (toggle)
 //   - showKeyboard (toggle)
 //   - speedMetric (gross | net radio group)
-//   - hamza simplification (three checkboxes)
+//   - practice text normalization options
 //   - export (download the blob as JSON)
 //   - import (replace the blob from a chosen JSON file)
 //   - reset all (wipe the blob, optionally keeping settings)
@@ -18,11 +18,16 @@
         keyboard:   $("#set_keyboard"),
         metricRadios: document.querySelectorAll('input[name="metric"]'),
         btnExport:  $("#btn_export"),
-        hamza: {
+        textNormalization: {
             simplifyAlefHamza: $("#set_alef"),
             simplifyWawHamza:  $("#set_waw"),
             simplifyYehHamza:  $("#set_yeh"),
-            simplifyTehMarbuta: $("#set_teh_marbuta")
+            simplifyTehMarbuta: $("#set_teh_marbuta"),
+            removeEzafeYeh: $("#set_ezafe_yeh"),
+            removeHalfSpace: $("#set_half_space"),
+            removeTanwin: $("#set_tanwin"),
+            removeHarakat: $("#set_harakat"),
+            removeStandaloneHamza: $("#set_standalone_hamza")
         },
         btnImport:  $("#btn_import"),
         importFile: $("#import_file"),
@@ -37,7 +42,7 @@
         els.sound.checked    = !!s.sound;
         els.keyboard.checked = !!s.showKeyboard;
         els.metricRadios.forEach(r => { r.checked = (r.value === s.speedMetric); });
-        for (let key in els.hamza) els.hamza[key].checked = !!s[key];
+        for (let key in els.textNormalization) els.textNormalization[key].checked = !!s[key];
     }
 
     // --- wire control changes back to storage ---
@@ -53,9 +58,9 @@
         });
     });
 
-    for (let key in els.hamza) {
-        els.hamza[key].addEventListener("change", () => {
-            Storage.setSetting(key, els.hamza[key].checked);
+    for (let key in els.textNormalization) {
+        els.textNormalization[key].addEventListener("change", () => {
+            Storage.setSetting(key, els.textNormalization[key].checked);
         });
     }
 
